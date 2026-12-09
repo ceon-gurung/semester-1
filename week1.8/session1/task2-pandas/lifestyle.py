@@ -7,7 +7,7 @@ print(type(data)) ## <class 'pandas.DataFrame'>
 
 # For each of the following pieces of information, try and use pandas to find the answer from the dataset in 'data'
 # - You can open the csv file to see what data is available.
-# - Use the pandas documentation to explore functions that you can use.
+# - Use the pandas documentation to explore funzctions that you can use.
 # - Leave your code under the comments.
 
 # Find the total number of students

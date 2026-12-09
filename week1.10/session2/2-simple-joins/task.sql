@@ -1,19 +1,22 @@
 -- How many loyalty account holders are there in each tier? Show the tier and the count.
-
+--SELECT tier, count(*) FROM loyalty_accounts WHERE tier = 'bronze';
+--SELECT tier, count(*) FROM loyalty_accounts WHERE tier = 'silver';
+--SELECT tier, count(*) FROM loyalty_accounts WHERE tier = 'gold';
 -- Show each order's ID next to the name of the restaurant it came from.
-
+--SELECT orders.order_id, restaurants.name FROM orders, restaurants WHERE orders.restaurant_id = restaurants.restaurant_id;
 -- Show each menu item's name next to its restaurant's name.
-
+--SELECT menu_items.name, restaurants.name FROM menu_items JOIN restaurants WHERE menu_items.restaurant_id = restaurants.restaurant_id;
 -- Show each loyalty account's tier next to the customer's name.
-
+--SELECT la.tier, c.name FROM loyalty_accounts la, customers c WHERE la.customer_id = c.customer_id;
 -- List all orders from Italian restaurants, newest first.
-
+--SELECT orders.* FROM orders, restaurants WHERE restaurants.cuisine = 'Italian' AND orders.restaurant_id = restaurants.restaurant_id ORDER BY order_time DESC;
 -- Show every reward transaction with the reward's name instead of its ID.
-
+--SELECT rewards.name FROM rewards, reward_transactions WHERE rewards.reward_id = reward_transactions.reward_id;
 -- How many menu items does each restaurant offer? Show the restaurant's name.
-
+--SELECT count(*), r.name FROM menu_items mi JOIN restaurants r WHERE mi.restaurant_id = r.restaurant_id GROUP BY r.name;
 -- How many orders has each driver delivered? Show the driver's name, busiest first.
-
+--SELECT count(*), drivers.name FROM orders, drivers WHERE orders.driver_id = drivers.driver_id GROUP BY drivers.name ORDER BY count(*) DESC;
 -- Which reward has been used the most? Show its name.
-
+--SELECT rewards.name, count(*) AS [with a count of] FROM rewards, reward_transactions GROUP BY rewards.name ORDER BY count(*) DESC limit 1;
 -- Challenge: What is the average rating of reviews for each restaurant? Show the restaurant's name, rounded to 1 decimal place.
+SELECT ROUND(AVG(*), 1)

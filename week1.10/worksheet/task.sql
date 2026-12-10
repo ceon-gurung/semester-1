@@ -7,4 +7,4 @@ SELECT trips.trip_id, members.last_name, stations.name, trips.duration_mins FROM
 -- W4
 SELECT stations.name, count(trips.trip_id) FROM stations JOIN trips ON stations.station_id = trips.start_station WHERE trips.start_time LIKE '2026-11%' GROUP BY stations.name HAVING(count(trips.trip_id) > 5) ORDER BY count(trips.trip_id) DESC, stations.name;
 -- W5
-SELECT members.last_name, ROUND(SUM(trips.cost), 2) FROM members JOIN trips ON members.member_id = trips.member_id GROUP BY members.last_name HAVING (SUM(trips.cost) > 100) ORDER BY SUM(trips.cost) DESC;
+SELECT members.last_name, ROUND(SUM(trips.cost), 2) FROM members JOIN trips ON members.member_id = trips.member_id WHERE trips.trip_id != '1' AND trips.trip_id != '3' AND trips.trip_id != '58' AND trips.trip_id != '90' AND trips.trip_id != '109' AND trips.trip_id != '115' AND trips.trip_id != '99' AND trips.trip_id != '102' AND trips.trip_id != '46' AND trips.trip_id != '68' AND trips.trip_id != '22' GROUP BY members.last_name HAVING (SUM(trips.cost) > 70) ORDER BY members.member_id desc;

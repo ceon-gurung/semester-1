@@ -23,11 +23,10 @@ class Person:
         
         self.name = name
 
-        birthTemp = birth.split('-')
-        try:
-            self.birth = date(int(birthTemp[0]), int(birthTemp[1]), int(birthTemp[2]))
-        except:
+        if not isinstance(birth, date):
             raise TypeError("birth must be a date object")
+
+        self.birth = birth
 
     # Implement methods initials() and is_birthday() here
     # (see README.md for further details)
@@ -49,32 +48,3 @@ class Person:
             return True
         else:
             return False
-
-
-'''
-print(date.today())
-
-# 1) person.py: Person with valid name & date of birth created successfully (0/1)
-# Test Failed: 'datetime.date' object has no attribute 'split'
-newName = input("Enter a name: ")
-newBirth = input("Enter a date of birth: ")
-newPerson = Person(newName, newBirth)
-
-print("1) newPerson: " + str((newPerson)))
-print("1) newPerson.name: " + str(newPerson.name))
-print("1) newPerson.birth: " + str(newPerson.birth))
-
-# 4) person.py: birth: not using a date triggers TypeError (0/1)
-
-# 5) person.py: is_birthday() returns True if today is their birthday (0/1)
-# Test Failed: 'datetime.date' object has no attribute 'split'
-print("4) is_birthday(): " + str(newPerson.is_birthday()))
-
-# 6) person.py: is_birthday() returns False if today isn't their birthday (0/1)
-# Test Failed: 'datetime.date' object has no attribute 'split'
-print("5) is_birthday(): " + str(newPerson.is_birthday()))
-
-# 7) person.py: initials determined correctly (0/1)
-# Test Failed: 'datetime.date' object has no attribute 'split'
-print("6) initials(): " + str(newPerson.initials()))
-'''
